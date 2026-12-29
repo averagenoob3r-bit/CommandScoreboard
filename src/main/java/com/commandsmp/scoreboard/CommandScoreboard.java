@@ -1,6 +1,7 @@
 package com.commandsmp.scoreboard;
 
 import net.milkbowl.vault.economy.Economy;
+import me.clip.placeholderapi.PlaceholderAPI;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -89,12 +90,16 @@ public final class CommandScoreboard extends JavaPlugin implements Listener {
             DecimalFormat format = new DecimalFormat("#,##0." + "0".repeat(Math.max(0, Math.min(4, getConfig().getInt("economy.decimals", 2)))));
             money = getConfig().getString("economy.currency-symbol", "$") + format.format(economy.getBalance(player));
         }
-        return text.replace("%player%", player.getName())
+        String rendered = text.replace("%player%", player.getName())
                 .replace("%money%", money)
                 .replace("%kills%", String.valueOf(player.getStatistic(Statistic.PLAYER_KILLS)))
                 .replace("%deaths%", String.valueOf(player.getStatistic(Statistic.DEATHS)))
                 .replace("%playtime%", formatPlaytime(player.getStatistic(Statistic.PLAY_ONE_MINUTE) / 20))
                 .replace("%keyall%", formatTime(keyallRemaining));
+        if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
+            rendered = PlaceholderAPI.setPlaceholders(player, rendered);
+        }
+        return rendered;
     }
 
     private String formatPlaytime(long seconds) {
