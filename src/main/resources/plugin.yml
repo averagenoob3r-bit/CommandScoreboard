@@ -1,0 +1,15 @@
+name: CommandScoreboard
+version: 1.0.0
+main: com.commandsmp.scoreboard.CommandScoreboard
+api-version: '26.3'
+authors: [MegaMassiveTeam]
+softdepend: [Vault]
+commands:
+  commandscoreboard:
+    description: Reload CommandScoreboard configuration
+    usage: /commandscoreboard reload
+    permission: commandscoreboard.admin
+permissions:
+  commandscoreboard.admin:
+    description: Allows reloading the scoreboard
+    default: op
