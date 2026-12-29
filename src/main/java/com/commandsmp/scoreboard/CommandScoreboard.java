@@ -1,6 +1,7 @@
 package com.commandsmp.scoreboard;
 
 import net.milkbowl.vault.economy.Economy;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Statistic;
@@ -66,7 +67,7 @@ public final class CommandScoreboard extends JavaPlugin implements Listener {
     private void update(Player player) {
         Scoreboard board = Bukkit.getScoreboardManager().getNewScoreboard();
         Objective objective = board.registerNewObjective("cmdsmp", Criteria.DUMMY,
-                color(getConfig().getString("scoreboard.title", "&6&lCOMMAND SMP")));
+                LegacyComponentSerializer.legacyAmpersand().deserialize(getConfig().getString("scoreboard.title", "&6&lCOMMAND SMP")));
         objective.setDisplaySlot(DisplaySlot.SIDEBAR);
         List<String> lines = getConfig().getStringList("scoreboard.lines");
         int score = lines.size();
@@ -76,7 +77,7 @@ public final class CommandScoreboard extends JavaPlugin implements Listener {
             String entry = uniqueColor(index++);
             Team team = board.registerNewTeam("line" + index);
             team.addEntry(entry);
-            team.prefix(color(rendered));
+            team.prefix(LegacyComponentSerializer.legacyAmpersand().deserialize(rendered));
             objective.getScore(entry).setScore(score--);
         }
         player.setScoreboard(board);
