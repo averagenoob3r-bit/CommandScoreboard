@@ -17,11 +17,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Blender
-        run: sudo apt-get update && sudo apt-get install -y blender
+        run: sudo apt-get update && sudo apt-get install -y blender ffmpeg
       - name: Render 3D trailer
         run: |
           mkdir -p output
           blender --background --factory-startup --python trailer/render_trailer.py
+          ffmpeg -y -framerate 12 -i output/frame_%04d.png -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -movflags +faststart output/CommandSMP_Trailer.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: CommandSMP-3D-Trailer
