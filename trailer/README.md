@@ -1,18 +1,19 @@
-# CommandSMP trailer renderer
+# CommandSMP 3D cinematic trailer
 
-Renders a 180-second Minecraft-inspired pixel-art trailer with original procedural visuals and a synthesized instrumental soundtrack. No external video generator or paid credits are required.
+This replaces the discarded 2D renderer with an original procedural 3D Blender scene.
 
-## Local render
+- Pip: white block-style player.
+- All rival and supporting players: black block-style players.
+- 3D terrain, dirt starter hut, AFK lagoon, obsidian fortress, moat, redstone traps, shield, cinematic lighting and animated camera.
+- 180 seconds, 1280x720, 12 FPS, H.264 MP4.
 
-Install Python 3.11+, FFmpeg, and the dependencies in requirements.txt. Run:
+## Render with GitHub Actions
+Open Actions → Render CommandSMP 3D Trailer → Run workflow. Download the `CommandSMP-3D-Trailer` artifact after a successful run.
 
-    pip install -r requirements.txt
-    python trailer/render_trailer.py
+## Render locally
+Install Blender 4.x and run:
+```bash
+blender --background --factory-startup --python trailer/render_trailer.py
+```
 
-Output: output/CommandSMP_Trailer.mp4 (960x540, 15 fps, H.264/AAC).
-
-## GitHub Actions
-
-Open Actions, select Render CommandSMP Trailer, then choose Run workflow. Download the CommandSMP-Trailer artifact when the run completes.
-
-The visual style is custom 2D/2.5D pixel art, not captured 3D Minecraft gameplay. Edit trailer/render_trailer.py to adjust scenes, timing, or soundtrack.
+This is an original procedural 3D animation prototype, not captured Minecraft gameplay or a finished studio animation.
