@@ -5,17 +5,17 @@ scoreboard:
   refresh-ticks: 20
   lines:
     - "&8&m----------------"
-    - "&6Player: &f%player%"
-    - "&6Money: &f%money%"
-    - "&6Shards: &f%donutshard_balance%"
-    - "&6Kills: &f%kills%"
-    - "&6Deaths: &f%deaths%"
-    - "&6Playtime: &f%playtime%"
+    - "&bPlayer: &f%player%"
+    - "&aMoney: &f%money%"
+    - "&dShards: &f%donutshard_balance%"
+    - "&cKills: &f%kills%"
+    - "&7Deaths: &f%deaths%"
+    - "&ePlaytime: &f%playtime%"
     - "&8 "
-    - "&6Next Keyall:"
+    - "&bNext Keyall:"
     - "&f%keyall%"
     - "&8&m----------------"
-    - "&eplay.commandsmp.net"
+    - "&6CommandSMP.mcsh.gg"
 
 keyall:
   # Countdown duration in seconds. Set to 0 to disable automatic keyall execution.
