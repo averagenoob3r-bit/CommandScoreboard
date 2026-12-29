@@ -1,0 +1,27 @@
+# Command SMP scoreboard settings
+scoreboard:
+  enabled: true
+  title: "&6&lCOMMAND SMP"
+  refresh-ticks: 20
+  lines:
+    - "&8&m----------------"
+    - "&6Player: &f%player%"
+    - "&6Money: &f%money%"
+    - "&6Kills: &f%kills%"
+    - "&6Deaths: &f%deaths%"
+    - "&6Playtime: &f%playtime%"
+    - "&8 "
+    - "&6Next Keyall:"
+    - "&f%keyall%"
+    - "&8&m----------------"
+    - "&eplay.commandsmp.net"
+
+keyall:
+  # Countdown duration in seconds. Set to 0 to disable automatic keyall execution.
+  interval-seconds: 86400
+  # Executed by console when the countdown reaches zero. Leave blank for countdown-only mode.
+  command: "frozecrates:crate key giveall common 1"
+
+economy:
+  currency-symbol: "$"
+  decimals: 2
