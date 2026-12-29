@@ -91,7 +91,7 @@ title("AFK ZONE","REST  /  EARN  /  BUILD",700,770)
 title("BUILD THE EMPIRE","UPGRADE. EXPAND. DEFEND.",1000,1080)
 title("NOT THIS TIME","THE FORTRESS HOLDS",1600,1680)
 title("CommandSMP","commandsmp.mcsh.gg",2050,2161)
-scene.frame_start=1; scene.frame_end=END; scene.render.engine="BLENDER_EEVEE_NEXT"; scene.eevee.taa_render_samples=24
+scene.frame_start=1; scene.frame_end=END; scene.render.engine="BLENDER_EEVEE"; scene.eevee.taa_render_samples=24
 scene.render.resolution_x=W; scene.render.resolution_y=H; scene.render.resolution_percentage=100; scene.render.fps=FPS
 scene.render.image_settings.file_format="FFMPEG"; scene.render.ffmpeg.format="MPEG4"; scene.render.ffmpeg.codec="H264"; scene.render.ffmpeg.constant_rate_factor="MEDIUM"; scene.render.filepath=os.path.abspath("output/CommandSMP_Trailer.mp4")
 scene.view_settings.view_transform="AgX"; scene.frame_set(1)
