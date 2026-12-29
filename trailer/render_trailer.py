@@ -93,7 +93,7 @@ title("NOT THIS TIME","THE FORTRESS HOLDS",1600,1680)
 title("CommandSMP","commandsmp.mcsh.gg",2050,2161)
 scene.frame_start=1; scene.frame_end=END; scene.render.engine="BLENDER_EEVEE"; scene.eevee.taa_render_samples=24
 scene.render.resolution_x=W; scene.render.resolution_y=H; scene.render.resolution_percentage=100; scene.render.fps=FPS
-scene.render.image_settings.file_format="FFMPEG"; scene.render.ffmpeg.format="MPEG4"; scene.render.ffmpeg.codec="H264"; scene.render.ffmpeg.constant_rate_factor="MEDIUM"; scene.render.filepath=os.path.abspath("output/CommandSMP_Trailer.mp4")
+scene.render.image_settings.file_format="PNG"; scene.render.image_settings.color_mode="RGB"; scene.render.filepath=os.path.abspath("output/frame_")
 scene.view_settings.view_transform="AgX"; scene.frame_set(1)
 bpy.ops.render.render(animation=True)
 print("3D render complete:",scene.render.filepath)
