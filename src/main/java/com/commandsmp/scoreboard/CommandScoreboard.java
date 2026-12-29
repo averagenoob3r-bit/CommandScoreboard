@@ -48,7 +48,7 @@ public final class CommandScoreboard extends JavaPlugin implements Listener {
     }
 
     private void tick() {
-        if (++ticker >= Math.max(1, getConfig().getInt("scoreboard.refresh-ticks", 20))) {
+        if (++ticker >= Math.max(1, getConfig().getInt("scoreboard.refresh-ticks", 20) / 20)) {
             ticker = 0;
             if (getConfig().getBoolean("scoreboard.enabled", true))
                 for (Player player : Bukkit.getOnlinePlayers()) update(player);
