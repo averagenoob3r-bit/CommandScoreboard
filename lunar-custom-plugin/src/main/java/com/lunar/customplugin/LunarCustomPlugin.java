@@ -45,6 +45,7 @@ public final class LunarCustomPlugin extends JavaPlugin implements Listener, Com
         Objects.requireNonNull(getCommand("withdraw")).setExecutor(this);
         Objects.requireNonNull(getCommand("revive")).setExecutor(this);
         Objects.requireNonNull(getCommand("lunaradmin")).setExecutor(this);
+        Objects.requireNonNull(getCommand("setrevivespawn")).setExecutor(this);
         registerRecipe();
         for (Player p : Bukkit.getOnlinePlayers()) { applyGhostState(p); startSidebar(p); }
         new BukkitRunnable(){ public void run(){ for(Player p:Bukkit.getOnlinePlayers()){ updateSidebar(p); if(isInGrace(p)) p.sendActionBar(Component.text("Grace period: "+remainingGrace(p),NamedTextColor.AQUA)); } } }.runTaskTimer(this,20L,20L);
@@ -85,6 +86,7 @@ public final class LunarCustomPlugin extends JavaPlugin implements Listener, Com
             case "withdraw" -> {if(args.length!=1||!args[0].equalsIgnoreCase("live")){p.sendMessage("Usage: /withdraw live");return true;}if(ghosts.contains(p.getUniqueId())||getLives(p.getUniqueId())<=0){p.sendMessage(legacy.deserialize("&cYou cannot withdraw a life as a ghost or with zero lives."));return true;}if(!p.getInventory().addItem(createLive()).isEmpty()){p.sendMessage(legacy.deserialize("&cMake room in your inventory first."));return true;}lives.put(p.getUniqueId(),getLives(p.getUniqueId())-1);saveData();updateSidebar(p);p.sendMessage(legacy.deserialize("&dOne life withdrawn as a physical Live item."));return true;}
             case "revive" -> {openReviveMenu(p);return true;}
             case "lunaradmin" -> {if(!p.hasPermission("lunar.admin")){p.sendMessage(legacy.deserialize("&cYou do not have permission."));return true;}openAdminPanel(p);return true;}
+            case "setrevivespawn" -> {if(!p.hasPermission("lunar.admin")){p.sendMessage(legacy.deserialize("&cYou do not have permission."));return true;}saveReviveSpawn(p);return true;}
         }return false;
     }
     private ItemStack menuItem(Material mat,String name,String lore){ItemStack i=new ItemStack(mat);ItemMeta m=i.getItemMeta();m.displayName(legacy.deserialize(name));m.lore(List.of(legacy.deserialize(lore)));i.setItemMeta(m);return i;}
