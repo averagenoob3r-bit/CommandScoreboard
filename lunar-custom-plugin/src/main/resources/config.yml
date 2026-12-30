@@ -1,0 +1,5 @@
+starting-lives: 2
+grace-period-seconds: 900
+scoreboard-title: "&5&lLUNAR LIVES"
+scoreboard-line: "&c●&fLives:"
+scoreboard-value-color: "&f"
