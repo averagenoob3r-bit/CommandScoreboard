@@ -12,6 +12,9 @@ commands:
     usage: /withdraw live
   revive:
     description: Open the player revival menu.
+  lunaradmin:
+    description: Open the Lunar administrator panel.
+    permission: lunar.admin
 permissions:
   lunar.admin:
     description: Manage player lives and grace periods.
