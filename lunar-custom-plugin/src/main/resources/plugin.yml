@@ -1,0 +1,18 @@
+name: LunarCustomPlugin
+version: 1.0.0
+main: com.lunar.customplugin.LunarCustomPlugin
+api-version: '26.3'
+author: Lunar
+description: Lives, grace periods, revival, and custom life items.
+commands:
+  skipgrace:
+    description: Skip your current grace period after confirmation.
+  withdraw:
+    description: Withdraw one of your lives into a physical Live item.
+    usage: /withdraw live
+  revive:
+    description: Open the player revival menu.
+permissions:
+  lunar.admin:
+    description: Manage player lives and grace periods.
+    default: op
