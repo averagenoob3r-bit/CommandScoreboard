@@ -15,6 +15,9 @@ commands:
   lunaradmin:
     description: Open the Lunar administrator panel.
     permission: lunar.admin
+  setrevivespawn:
+    description: Set the location players are teleported to when revived.
+    permission: lunar.admin
 permissions:
   lunar.admin:
     description: Manage player lives and grace periods.
