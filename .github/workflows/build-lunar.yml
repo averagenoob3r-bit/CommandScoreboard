@@ -1,0 +1,29 @@
+name: Build Lunar Custom Plugin
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lunar-custom-plugin/**'
+      - '.github/workflows/build-lunar.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Build Lunar Custom Plugin
+        run: mvn -B -f lunar-custom-plugin/pom.xml clean package
+      - name: Upload Lunar Custom Plugin JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: LunarCustomPlugin
+          path: lunar-custom-plugin/target/lunar-custom-plugin-1.0.0.jar
+          if-no-files-found: error
